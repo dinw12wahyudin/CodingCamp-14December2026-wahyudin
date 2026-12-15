@@ -1,11 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    
+  <div class="dashboard">
+    <!-- Top Bar: Theme Toggle -->
+    <header class="top-bar">
+      <button id="theme-toggle" class="btn btn-outline" aria-label="Toggle Light/Dark Mode">
+        🌙 Dark Mode
+      </button>
+    </header>
+
+    <!-- Greeting Card -->
+    <section class="card greeting-card">
+      <div id="clock" class="clock">00:00:00</div>
+      <div id="date" class="date">Loading date...</div>
+      <div class="greeting-row">
+        <h1 id="greeting-text">Good Morning</h1>
+        <button id="edit-name-btn" class="btn-icon" title="Change Name">✏️</button>
+      </div>
+      <form id="name-form" class="name-form hidden">
+        <input type="text" id="name-input" placeholder="Enter your name..." maxlength="30" />
+        <button type="submit" class="btn btn-primary btn-sm">Save</button>
+        <button type="button" id="cancel-name-btn" class="btn btn-secondary btn-sm">Cancel</button>
+      </form>
+    </section>
+
+    <!-- Main Grid: Focus Timer & To-Do List -->
+    <main class="main-grid">
+      <!-- Focus Timer Card -->
+      <section class="card timer-card">
+        <h2>Focus Timer</h2>
+        <div id="timer-display" class="timer-display">25:00</div>
+        <p id="timer-status" class="status-text">Ready to focus</p>
+        <div class="timer-controls">
+          <button id="start-btn" class="btn btn-primary">Start</button>
+          <button id="stop-btn" class="btn btn-secondary">Stop</button>
+          <button id="reset-btn" class="btn btn-secondary">Reset</button>
+        </div>
+      </section>
+
+      <!-- To-Do List Card -->
+      <section class="card tasks-card">
+        <h2>Tasks</h2>
+        <form id="task-form" class="input-group">
+          <input type="text" id="task-input" placeholder="Add a new task..." autocomplete="off" />
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+        <p id="task-error" class="error-msg hidden"></p>
+        <ul id="task-list" class="task-list"></ul>
+      </section>
+    </main>
+
+    <!-- Quick Links Card -->
+    <section class="card links-card">
+      <h2>Quick Links</h2>
+      <form id="link-form" class="link-form">
+        <input type="text" id="link-name" placeholder="Link name (e.g. GitHub)" autocomplete="off" required />
+        <input type="text" id="link-url" placeholder="URL (e.g. github.com)" autocomplete="off" required />
+        <button type="submit" class="btn btn-primary">Add Link</button>
+      </form>
+      <div id="links-container" class="links-container"></div>
+    </section>
+  </div>
+
+  <script src="js/script.js"></script>
 </body>
 </html>
